@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="59" height="59" viewBox="0 0 64 64">
-  <!-- settings: a gear on a gradient (the colour screens' icon) -->
+  <!-- settings: a white gear on a violet gradient (the colour screens' icon) -->
   <defs>
     <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#7b8cff"/>
@@ -7,5 +7,5 @@
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#warm)"/>
-  <path d=" Z M32 25.58 a6.42 6.42 0 1 0 0.01 0z" fill="#ffffff" fill-rule="evenodd"/>
+  <path d="M28.15 15.96 L29.31 10.67 L34.69 10.67 L35.85 15.96 L40.62 17.93 L45.18 15.01 L48.99 18.82 L46.07 23.38 L48.04 28.15 L53.33 29.31 L53.33 34.69 L48.04 35.85 L46.07 40.62 L48.99 45.18 L45.18 48.99 L40.62 46.07 L35.85 48.04 L34.69 53.33 L29.31 53.33 L28.15 48.04 L23.38 46.07 L18.82 48.99 L15.01 45.18 L17.93 40.62 L15.96 35.85 L10.67 34.69 L10.67 29.31 L15.96 28.15 L17.93 23.38 L15.01 18.82 L18.82 15.01 L23.38 17.93 Z M24.80 32.00 a7.20 7.20 0 1 0 14.40 0 a7.20 7.20 0 1 0 -14.40 0 Z" fill="#ffffff" fill-rule="evenodd"/>
 </svg>
