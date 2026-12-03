@@ -111,3 +111,8 @@ dmod_link_modules(${DMOD_MODULE_NAME}
 
 enable_testing()
 add_subdirectory(tests)
+
+# settingsshot: the page on a PC (not shipped; the build of the host)
+if(NOT DMOD_TOOLS_NAME OR DMOD_TOOLS_NAME MATCHES "x86_64")
+    add_subdirectory(tools/settingsshot)
+endif()

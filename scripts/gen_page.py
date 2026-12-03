@@ -125,7 +125,7 @@ w('<div class="eyebrow" style="left:28px;top:182px">NETWORKS</div>')
 for i in range(ROWS):
     y = 206 + i * 82
     r = 'r%d' % i
-    s = '<div class="glass press hidden" id="%s" style="left:20px;top:%dpx;width:440px;height:70px">' % (r, y)
+    s = '<div class="glass press" id="%s" style="left:20px;top:%dpx;width:440px;height:70px">' % (r, y)
     s += '<div class="curbg hidden" id="%s-cur"></div>' % r
     for j, bh in enumerate((10, 16, 22, 28)):
         s += '<div class="bar" style="left:%dpx;top:%dpx;height:%dpx"></div>' % (22 + j * 9, 21 + 28 - bh, bh)
@@ -133,8 +133,8 @@ for i in range(ROWS):
         s += '<div class="bar lit hidden" id="%s-b%d" style="left:%dpx;top:%dpx;height:%dpx"></div>' % (r, j + 1, 22 + j * 9, 21 + 28 - bh, bh)
     s += '<div class="lbl nowrap" id="%s-ssid" style="left:74px;top:12px;width:300px">Home network</div>' % r
     s += '<div class="sub nowrap" id="%s-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div>' % r
-    s += '<div class="go hidden" id="%s-lock" style="left:400px;top:23px">%s</div>' % (r, svg(ICON['lock'], 24))
-    s += '<div class="acc hidden" id="%s-tick" style="position:absolute;left:400px;top:23px">%s</div>' % (r, svg(ICON['check'], 24))
+    s += '<div class="go" id="%s-lock" style="left:400px;top:23px">%s</div>' % (r, svg(ICON['lock'], 24))
+    s += '<div class="acc" id="%s-tick" style="position:absolute;left:400px;top:23px">%s</div>' % (r, svg(ICON['check'], 24))
     s += '</div>'
     w(s)
 w('</div>')
@@ -145,7 +145,7 @@ w(header('Password', 'pw-back'))
 w('<div class="glass" style="left:20px;top:84px;width:440px;height:68px"><div class="acc" style="position:absolute;left:20px;top:20px">%s</div>'
   '<div class="lbl nowrap" id="pw-ssid" style="left:60px;top:21px;width:370px">Home network</div></div>' % svg(ICON['wifi'], 28))
 w('<div class="field" style="left:20px;top:166px;width:440px;height:76px"><div class="eyebrow" style="left:22px;top:12px">PASSWORD</div>'
-  '<div class="ftext nowrap" id="pw-text" style="left:22px;top:34px;width:396px">***|</div></div>')
+  '<div class="ftext nowrap" id="pw-text" style="left:22px;top:34px;width:380px">***|</div></div>')
 w('<div class="btn" id="pw-show" style="left:20px;top:258px;width:150px"><span id="pw-show-t">Show</span></div>')
 w('<div class="btn go2" id="pw-connect" style="left:182px;top:258px;width:278px">Connect</div>')
 w('<div class="sub nowrap" id="pw-hint" style="left:28px;top:330px;width:424px">Type the password, Enter connects</div>')
@@ -158,7 +158,7 @@ w(header('Network', 'nt-back'))
 w('<div class="glass" style="left:20px;top:84px;width:440px;height:92px"><div class="lbl nowrap" id="nt-ssid" style="left:24px;top:16px;width:392px">Home network</div>'
   '<div class="sub nowrap" id="nt-state" style="left:24px;top:52px;width:392px">Connected</div></div>')
 w('<div class="btn" id="nt-disconnect" style="left:20px;top:196px;width:440px">Disconnect</div>')
-w('<div class="btn danger hidden" id="nt-forget" style="left:20px;top:266px;width:440px">Forget this network</div>')
+w('<div class="btn danger" id="nt-forget" style="left:20px;top:266px;width:440px">Forget this network</div>')
 w('</div>')
 
 # 4 - LoRa (the mesh)
@@ -178,7 +178,7 @@ w('</div>')
 w('<div class="page" id="mesh-name-page">')
 w(header('Node name', 'mn-back'))
 w('<div class="field" style="left:20px;top:100px;width:440px;height:76px"><div class="eyebrow" style="left:22px;top:12px">NAME OF THIS NODE</div>'
-  '<div class="ftext nowrap" id="mn-text" style="left:22px;top:34px;width:396px">DMOD node|</div></div>')
+  '<div class="ftext nowrap" id="mn-text" style="left:22px;top:34px;width:380px">DMOD node|</div></div>')
 w('<div class="btn go2" id="mn-save" style="left:20px;top:194px;width:440px">Save</div>')
 w('<div class="sub nowrap" id="mn-hint" style="left:28px;top:266px;width:424px">Type the name, Enter saves</div>')
 w('<div class="lbl nowrap warn" id="mn-status" style="left:28px;top:292px;width:424px;font-size:18px;line-height:24px"></div>')
@@ -196,7 +196,7 @@ w('</div>')
 w('<div class="page" id="choice">')
 w(header('Region', 'ch-back', title_id='ch-title'))
 for i in range(CHOICE_ROWS):
-    w('<div class="glass press hidden" id="ch%d" style="left:20px;top:%dpx;width:440px;height:60px"><div class="lbl nowrap" id="ch%d-t" style="left:24px;top:17px;width:392px">Option</div></div>' % (i, 84 + i * 68, i))
+    w('<div class="glass press" id="ch%d" style="left:20px;top:%dpx;width:440px;height:60px"><div class="lbl nowrap" id="ch%d-t" style="left:24px;top:17px;width:392px">Option</div></div>' % (i, 84 + i * 68, i))
 w('<div class="btn" id="ch-prev" style="left:20px;top:440px;width:110px">%s</div>' % svg(ICON['back'], 26, 'style="position:absolute;left:42px;top:14px"'))
 w('<div class="sub nowrap" id="ch-info" style="left:140px;top:458px;width:200px;text-align:center">1-5 of 8</div>')
 w('<div class="btn" id="ch-next" style="left:350px;top:440px;width:110px">%s</div>' % svg(ICON['go'], 26, 'style="position:absolute;left:42px;top:14px"'))
@@ -241,18 +241,7 @@ const scanBusy = document.getElementById('scan-busy');
 dmod.onchange('wifi.busy', () => shown(scanBusy, dmod.get('wifi.busy')));
 tap('sw-box', 'wifi.toggle'); tap('scan', 'scan'); tap('wifi-back', 'back');
 
-for (let i = 0; i < ROWS; i++) {
-    dmod.prop('r' + i + '.on', 0); dmod.prop('r' + i + '.ssid', 'Home network'); dmod.prop('r' + i + '.sub', 'WPA2, saved'); dmod.prop('r' + i + '.bars', 0);
-    dmod.prop('r' + i + '.lock', 0); dmod.prop('r' + i + '.cur', 0);
-    const row = document.getElementById('r' + i), cur = document.getElementById('r' + i + '-cur'), lock = document.getElementById('r' + i + '-lock'), tick = document.getElementById('r' + i + '-tick');
-    const b1 = document.getElementById('r' + i + '-b1'), b2 = document.getElementById('r' + i + '-b2'), b3 = document.getElementById('r' + i + '-b3'), b4 = document.getElementById('r' + i + '-b4');
-    text('r' + i + '-ssid', 'r' + i + '.ssid'); text('r' + i + '-sub', 'r' + i + '.sub');
-    dmod.onchange('r' + i + '.bars', () => { const n = dmod.get('r' + i + '.bars'); shown(b1, n >= 1); shown(b2, n >= 2); shown(b3, n >= 3); shown(b4, n >= 4); });
-    const mark = () => { const c = dmod.get('r' + i + '.cur'); shown(cur, c); shown(tick, c); shown(lock, dmod.get('r' + i + '.lock') && !c); };
-    dmod.onchange('r' + i + '.lock', mark); dmod.onchange('r' + i + '.cur', mark);
-    dmod.onchange('r' + i + '.on', () => shown(row, dmod.get('r' + i + '.on')));
-    row.addEventListener('click', () => dmod.emit('row', i));
-}
+%(wifi_rows)s
 
 /* the password */
 dmod.prop('pw.ssid', 'Home network'); text('pw-ssid', 'pw.ssid');
@@ -294,16 +283,32 @@ tap('rd-freq', 'mesh.rd.freq'); tap('rd-bw', 'mesh.rd.bw'); tap('rd-sf', 'mesh.r
 /* a list to choose from */
 dmod.prop('ch.title', 'Region'); text('ch-title', 'ch.title'); dmod.prop('ch.info', ''); text('ch-info', 'ch.info');
 tap('ch-prev', 'ch.prev'); tap('ch-next', 'ch.next'); tap('ch-back', 'back');
-for (let i = 0; i < CHOICE_ROWS; i++) {
-    dmod.prop('ch' + i + '.on', 0); dmod.prop('ch' + i + '.text', '');
-    const row = document.getElementById('ch' + i);
-    text('ch' + i + '-t', 'ch' + i + '.text');
-    dmod.onchange('ch' + i + '.on', () => shown(row, dmod.get('ch' + i + '.on')));
-    row.addEventListener('click', () => dmod.emit('ch.row', i));
-}
+%(choice_rows)s
 </script>
 </body></html>
-''' % {'rows': ROWS, 'choice': CHOICE_ROWS}
+'''
 
-w(SCRIPT.strip())
+# The rows are written out, a few lines for each, at the top level of the script, with literal ids and names: the converter does not take a loop, a block or 'r' + i
+WIFI_ROW = '''dmod.prop('r@.on', 0); dmod.prop('r@.ssid', 'Home network'); dmod.prop('r@.sub', 'WPA2, saved'); dmod.prop('r@.bars', 0);
+dmod.prop('r@.lock', 0); dmod.prop('r@.cur', 0);
+const row@ = document.getElementById('r@'), cur@ = document.getElementById('r@-cur'), lock@ = document.getElementById('r@-lock'), tick@ = document.getElementById('r@-tick');
+const b1_@ = document.getElementById('r@-b1'), b2_@ = document.getElementById('r@-b2'), b3_@ = document.getElementById('r@-b3'), b4_@ = document.getElementById('r@-b4');
+text('r@-ssid', 'r@.ssid'); text('r@-sub', 'r@.sub');
+dmod.onchange('r@.bars', () => { const n = dmod.get('r@.bars'); shown(b1_@, n >= 1); shown(b2_@, n >= 2); shown(b3_@, n >= 3); shown(b4_@, n >= 4); });
+const mark@ = () => { const c = dmod.get('r@.cur'); shown(cur@, c); shown(tick@, c); shown(lock@, dmod.get('r@.lock') && !c); };
+dmod.onchange('r@.lock', mark@); dmod.onchange('r@.cur', mark@);
+dmod.onchange('r@.on', () => shown(row@, dmod.get('r@.on')));
+row@.addEventListener('click', () => dmod.emit('row', @));
+'''
+CHOICE_ROW = '''dmod.prop('ch@.on', 0); dmod.prop('ch@.text', '');
+const chrow@ = document.getElementById('ch@');
+text('ch@-t', 'ch@.text');
+dmod.onchange('ch@.on', () => shown(chrow@, dmod.get('ch@.on')));
+chrow@.addEventListener('click', () => dmod.emit('ch.row', @));
+'''
+SCRIPT_TEXT = SCRIPT % {'rows': ROWS, 'choice': CHOICE_ROWS,
+                        'wifi_rows': ''.join(WIFI_ROW.replace('@', str(i)) for i in range(ROWS)),
+                        'choice_rows': ''.join(CHOICE_ROW.replace('@', str(i)) for i in range(CHOICE_ROWS))}
+
+w(SCRIPT_TEXT.strip())
 print('\n'.join(out))
