@@ -20,6 +20,7 @@
  */
 
 #define DEFAULT_VIEW    "/eviews/settings/settings.dmv"     /* dmod-boot: the views of the flash modules */
+#define EXT_VIEW        "/ext/views/settings/settings.dmv"  /* the view of the module on the external flash (it comes first) */
 #define DEFAULT_WIFI    "/dev/wlan0"
 #define WAIT_MS         100u
 #define DISPLAY_WAIT_MS 10000u
@@ -68,7 +69,7 @@ static void handle(settings_t* settings, const libdmview_event_t* ev)
 int main(int argc, char* argv[])
 {
     const char* display = NULL;
-    const char* view = DEFAULT_VIEW;
+    const char* view = Dmod_FileAvailable(EXT_VIEW) ? EXT_VIEW : DEFAULT_VIEW;
     const char* wifi = DEFAULT_WIFI;
     for (int i = 1; i < argc; i++)
     {
