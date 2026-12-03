@@ -1,6 +1,6 @@
 # The contract between the page and the application
 
-The page (`views/settings.html`) and the model (`src/settings_model.c`) talk through the channel of the claim: `dmod.prop` / `dmod.onchange` /
+The pages (`views/epaper-240x320/settings.html`, `screens/480x800/index.html`) and the model (`src/settings_model.c`) talk through the channel of the claim: `dmod.prop` / `dmod.onchange` /
 `dmod.emit` in the page, `libdmview_prop_set_*` / `libdmview_wait_event` in the application. The names are the contract. Only a change is
 sent (an e-paper redraws on every change). Texts are at most 79 characters.
 

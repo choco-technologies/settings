@@ -30,8 +30,8 @@ A connection is given up after 20 s (a wrong password never connects): the radio
 | `src/settings_model.c` | what the application is, without the screen and the radio: the pages, the networks, the password - told what happens, it publishes what the page shows. Tested on a PC with a radio that is made up |
 | `src/wifi_node.c` | the radio (the `DMDRVI_IOCTL_WIFI_*` of the node: every Wi-Fi driver works) and the vault of the networks |
 | `src/settings.c` | joins them to the claim of the display |
-| `views/settings.html` | the page (HTML, CSS, JavaScript); dmod converts it into a view at build time - there is no conversion in this repository. [docs/contract.md](docs/contract.md) |
-| `views/fonts/` | Inter (OFL, [LICENSE-Inter.txt](views/fonts/LICENSE-Inter.txt)), as the phone's own, in the weights that an e-paper keeps |
+| `views/epaper-240x320/settings.html`, `screens/480x800/index.html` | the pages of the 1-bit e-paper and of the 480x800 colour screen (HTML, CSS, JavaScript); dmod converts them into views at build time - there is no conversion in this repository. [docs/contract.md](docs/contract.md), [docs/gui.md](docs/gui.md) |
+| `views/epaper-240x320/fonts/`, `assets/fonts/` | Inter (OFL, [LICENSE-Inter.txt](assets/fonts/LICENSE-Inter.txt)), as the phone's own, in the weights that an e-paper keeps / that the colour page uses |
 | `icons/` | the icon |
 
 ## Building

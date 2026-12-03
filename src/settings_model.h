@@ -200,4 +200,7 @@ void settings_tick(settings_t* settings, uint32_t now_ms);
 /** @brief The properties that changed since the last call go to the sink */
 void settings_publish(settings_t* settings);
 
+/** @brief The page that is shown has a text field in use (the password, the name of the node): a screen without keys needs its keyboard then */
+bool settings_wants_text(const settings_t* settings);
+
 #endif

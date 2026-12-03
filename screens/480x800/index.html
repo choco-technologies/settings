@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Settings</title><link rel="stylesheet" href="../../assets/fonts/inter.css"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
+#settings{width:480px;height:700px;position:relative;overflow:hidden;background:#17243e;isolation:isolate}
+.wall{position:absolute;left:0;top:0;width:480px;height:700px;z-index:-1;background:radial-gradient(ellipse at 85% 8%,#b5a5f9 0,transparent 42%),radial-gradient(ellipse at 8% 75%,#377f93 0,transparent 55%),linear-gradient(145deg,#19223e,#49477b 45%,#122b42)}
+.page{position:absolute;left:0;top:0;width:480px;height:700px;opacity:0;pointer-events:none}
+.page.active{opacity:1;pointer-events:auto}
+.hidden{opacity:0;pointer-events:none}
+.a{position:absolute}
+.nowrap{white-space:nowrap;overflow:hidden}
+.glass{position:absolute;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c}
+.press:active{background:#e8efff3c}
+.circle{position:absolute;width:48px;height:48px;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c;color:#fff}
+.circle:active{background:#e8efff3c}
+.circle svg{position:absolute;left:11px;top:11px}
+.ptitle{position:absolute;left:84px;top:20px;width:300px;height:44px;font-size:30px;font-weight:600;line-height:44px;letter-spacing:-1px}
+.lbl{position:absolute;font-size:20px;font-weight:600;line-height:26px}
+.sub{position:absolute;font-size:15px;font-weight:400;line-height:20px;color:#c2d0eb}
+.eyebrow{position:absolute;font-size:12px;font-weight:600;line-height:16px;letter-spacing:2px;color:#c2d0eb}
+.tile{position:absolute;left:16px;top:16px;width:52px;height:52px;border-radius:16px;color:#fff;box-shadow:inset 0 1px 1px #fff4,0 7px 18px #0003}
+.tile svg{position:absolute;left:13px;top:13px}
+.t-wifi{background:linear-gradient(135deg,#43cea2,#185a9d)}
+.t-lora{background:linear-gradient(135deg,#ffb86b,#d6568e)}
+.go{position:absolute;color:#c2d0eb}
+.sw{position:absolute;left:352px;top:24px;width:64px;height:36px;border-radius:18px;background:#ffffff33;border:1px solid #ffffff3c}
+.swon{position:absolute;left:0;top:0;width:62px;height:34px;border-radius:17px;background:linear-gradient(135deg,#43cea2,#2d9d84)}
+.knob{position:absolute;top:3px;width:28px;height:28px;border-radius:14px;background:#fff;box-shadow:0 2px 6px #0004}
+.btn{position:absolute;height:56px;border-radius:22px;background:#e8efff1c;border:1px solid #ffffff2c;font-size:18px;font-weight:600;line-height:54px;text-align:center}
+.btn:active{background:#e8efff3c}
+.btn.go2{background:linear-gradient(135deg,#7b8cff,#a479c4);border:0;line-height:56px}
+.btn.danger{color:#ff9d94;background:#ff5a4a1c;border:1px solid #ff9d9455}
+.bar{position:absolute;width:6px;border-radius:3px;background:#ffffff40}
+.lit{background:#fff}
+.field{position:absolute;border-radius:22px;background:#0a122a55;border:1px solid #ffffff33}
+.ftext{position:absolute;font-size:22px;font-weight:400;line-height:32px}
+.curbg{position:absolute;left:-1px;top:-1px;width:440px;height:70px;border-radius:24px;background:#43cea233;border:1px solid #43cea2aa}
+.acc{color:#43cea2}
+.warn{color:#ffd166}
+</style></head><body>
+<div id="settings"><div class="wall"></div>
+<div class="page active" id="main">
+<div class="ptitle nowrap" style="left:24px;top:20px">Settings</div>
+<div class="glass press" id="open-wifi" style="left:20px;top:84px;width:440px;height:84px"><div class="tile t-wifi"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.2"/></svg></div><div class="lbl" style="left:84px;top:15px;width:290px">Wi-Fi</div><div class="sub nowrap" id="main-wifi" style="left:84px;top:44px;width:290px">Not connected</div><div class="go" style="left:402px;top:30px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="open-mesh" style="left:20px;top:180px;width:440px;height:84px"><div class="tile t-lora"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="1.8"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9"/><path d="M16.5 7.5a6.4 6.4 0 0 1 0 9"/><path d="M4.5 4.5a10.6 10.6 0 0 0 0 15"/><path d="M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg></div><div class="lbl" style="left:84px;top:15px;width:290px">LoRa</div><div class="sub nowrap" id="main-mesh" style="left:84px;top:44px;width:290px">Off</div><div class="go" style="left:402px;top:30px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+</div>
+<div class="page" id="wifi">
+<div class="circle " id="wifi-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Wi-Fi</div><div class="circle " id="scan" style="left:412px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div class="circle hidden" id="scan-busy" style="left:412px;top:20px;background:#43cea244;border:1px solid #43cea2aa"></div>
+<div class="glass" style="left:20px;top:84px;width:440px;height:84px"><div class="lbl" style="left:24px;top:14px;width:300px">Wi-Fi</div><div class="sub nowrap" id="wifi-status" style="left:24px;top:46px;width:340px">Not connected</div><div class="sw" id="sw-box"><div class="swon" id="sw-on"></div><div class="knob hidden" id="sw-knob-off" style="left:3px"></div><div class="knob" id="sw-knob-on" style="left:31px"></div></div></div>
+<div class="eyebrow" style="left:28px;top:182px">NETWORKS</div>
+<div class="glass press hidden" id="r0" style="left:20px;top:206px;width:440px;height:70px"><div class="curbg hidden" id="r0-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r0-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r0-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r0-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r0-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r0-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r0-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go hidden" id="r0-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc hidden" id="r0-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass press hidden" id="r1" style="left:20px;top:288px;width:440px;height:70px"><div class="curbg hidden" id="r1-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r1-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r1-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r1-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r1-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r1-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r1-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go hidden" id="r1-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc hidden" id="r1-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass press hidden" id="r2" style="left:20px;top:370px;width:440px;height:70px"><div class="curbg hidden" id="r2-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r2-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r2-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r2-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r2-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r2-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r2-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go hidden" id="r2-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc hidden" id="r2-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass press hidden" id="r3" style="left:20px;top:452px;width:440px;height:70px"><div class="curbg hidden" id="r3-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r3-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r3-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r3-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r3-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r3-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r3-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go hidden" id="r3-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc hidden" id="r3-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass press hidden" id="r4" style="left:20px;top:534px;width:440px;height:70px"><div class="curbg hidden" id="r4-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r4-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r4-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r4-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r4-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r4-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r4-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go hidden" id="r4-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc hidden" id="r4-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+</div>
+<div class="page" id="password">
+<div class="circle " id="pw-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Password</div>
+<div class="glass" style="left:20px;top:84px;width:440px;height:68px"><div class="acc" style="position:absolute;left:20px;top:20px"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.2"/></svg></div><div class="lbl nowrap" id="pw-ssid" style="left:60px;top:21px;width:370px">Home network</div></div>
+<div class="field" style="left:20px;top:166px;width:440px;height:76px"><div class="eyebrow" style="left:22px;top:12px">PASSWORD</div><div class="ftext nowrap" id="pw-text" style="left:22px;top:34px;width:396px">***|</div></div>
+<div class="btn" id="pw-show" style="left:20px;top:258px;width:150px"><span id="pw-show-t">Show</span></div>
+<div class="btn go2" id="pw-connect" style="left:182px;top:258px;width:278px">Connect</div>
+<div class="sub nowrap" id="pw-hint" style="left:28px;top:330px;width:424px">Type the password, Enter connects</div>
+<div class="lbl nowrap warn" id="pw-status" style="left:28px;top:356px;width:424px;font-size:18px;line-height:24px"></div>
+</div>
+<div class="page" id="network">
+<div class="circle " id="nt-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Network</div>
+<div class="glass" style="left:20px;top:84px;width:440px;height:92px"><div class="lbl nowrap" id="nt-ssid" style="left:24px;top:16px;width:392px">Home network</div><div class="sub nowrap" id="nt-state" style="left:24px;top:52px;width:392px">Connected</div></div>
+<div class="btn" id="nt-disconnect" style="left:20px;top:196px;width:440px">Disconnect</div>
+<div class="btn danger hidden" id="nt-forget" style="left:20px;top:266px;width:440px">Forget this network</div>
+</div>
+<div class="page" id="mesh">
+<div class="circle " id="mesh-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">LoRa</div>
+<div class="glass" style="left:20px;top:84px;width:440px;height:84px"><div class="lbl" style="left:24px;top:14px;width:300px">MeshCore</div><div class="sub nowrap" id="mesh-status" style="left:24px;top:46px;width:340px">Listening</div><div class="sw" id="msw-box"><div class="swon hidden" id="msw-on"></div><div class="knob" id="msw-knob-off" style="left:3px"></div><div class="knob hidden" id="msw-knob-on" style="left:31px"></div></div></div>
+<div class="glass press" id="mesh-preset" style="left:20px;top:184px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Region</div><div class="lbl nowrap" id="mesh-preset-v" style="left:24px;top:32px;width:350px">EU/UK narrow</div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="mesh-radio" style="left:20px;top:268px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Frequency, bandwidth, SF, CR</div><div class="lbl nowrap" id="mesh-numbers" style="left:24px;top:32px;width:350px">869.618 MHz, 62.5 kHz, SF8</div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="mesh-name" style="left:20px;top:352px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Name of this node</div><div class="lbl nowrap" id="mesh-name-v" style="left:24px;top:32px;width:350px">DMOD node</div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass" style="left:20px;top:436px;width:440px;height:92px"><div class="sub" style="left:24px;top:14px;width:240px">Transmit power</div><div class="lbl nowrap" id="mesh-power-v" style="left:24px;top:40px;width:240px">14 dBm</div></div>
+<div class="btn" id="mesh-down" style="left:276px;top:454px;width:80px;font-size:28px">-</div>
+<div class="btn" id="mesh-up" style="left:366px;top:454px;width:80px;font-size:28px">+</div>
+</div>
+<div class="page" id="mesh-name-page">
+<div class="circle " id="mn-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Node name</div>
+<div class="field" style="left:20px;top:100px;width:440px;height:76px"><div class="eyebrow" style="left:22px;top:12px">NAME OF THIS NODE</div><div class="ftext nowrap" id="mn-text" style="left:22px;top:34px;width:396px">DMOD node|</div></div>
+<div class="btn go2" id="mn-save" style="left:20px;top:194px;width:440px">Save</div>
+<div class="sub nowrap" id="mn-hint" style="left:28px;top:266px;width:424px">Type the name, Enter saves</div>
+<div class="lbl nowrap warn" id="mn-status" style="left:28px;top:292px;width:424px;font-size:18px;line-height:24px"></div>
+</div>
+<div class="page" id="mesh-radio-page">
+<div class="circle " id="rd-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Radio</div>
+<div class="glass press" id="rd-freq" style="left:20px;top:84px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Frequency</div><div class="lbl nowrap" id="rd-freq-v" style="left:24px;top:32px;width:350px"></div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="rd-bw" style="left:20px;top:164px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Bandwidth</div><div class="lbl nowrap" id="rd-bw-v" style="left:24px;top:32px;width:350px"></div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="rd-sf" style="left:20px;top:244px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Spreading factor</div><div class="lbl nowrap" id="rd-sf-v" style="left:24px;top:32px;width:350px"></div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="rd-cr" style="left:20px;top:324px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Coding rate</div><div class="lbl nowrap" id="rd-cr-v" style="left:24px;top:32px;width:350px"></div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="glass press" id="rd-ph" style="left:20px;top:404px;width:440px;height:72px"><div class="sub" style="left:24px;top:10px;width:340px">Path hash size</div><div class="lbl nowrap" id="rd-ph-v" style="left:24px;top:32px;width:350px"></div><div class="go" style="left:402px;top:24px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5l7 7-7 7"/></svg></div></div>
+<div class="sub nowrap" id="rd-note" style="left:28px;top:496px;width:424px">The region of these numbers is Custom</div>
+</div>
+<div class="page" id="choice">
+<div class="circle " id="ch-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap" id="ch-title">Region</div>
+<div class="glass press hidden" id="ch0" style="left:20px;top:84px;width:440px;height:60px"><div class="lbl nowrap" id="ch0-t" style="left:24px;top:17px;width:392px">Option</div></div>
+<div class="glass press hidden" id="ch1" style="left:20px;top:152px;width:440px;height:60px"><div class="lbl nowrap" id="ch1-t" style="left:24px;top:17px;width:392px">Option</div></div>
+<div class="glass press hidden" id="ch2" style="left:20px;top:220px;width:440px;height:60px"><div class="lbl nowrap" id="ch2-t" style="left:24px;top:17px;width:392px">Option</div></div>
+<div class="glass press hidden" id="ch3" style="left:20px;top:288px;width:440px;height:60px"><div class="lbl nowrap" id="ch3-t" style="left:24px;top:17px;width:392px">Option</div></div>
+<div class="glass press hidden" id="ch4" style="left:20px;top:356px;width:440px;height:60px"><div class="lbl nowrap" id="ch4-t" style="left:24px;top:17px;width:392px">Option</div></div>
+<div class="btn" id="ch-prev" style="left:20px;top:440px;width:110px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:42px;top:14px"><path d="M15 5l-7 7 7 7"/></svg></div>
+<div class="sub nowrap" id="ch-info" style="left:140px;top:458px;width:200px;text-align:center">1-5 of 8</div>
+<div class="btn" id="ch-next" style="left:350px;top:440px;width:110px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:42px;top:14px"><path d="M9 5l7 7-7 7"/></svg></div>
+</div>
+</div>
+<script src="../../assets/dmod.js"></script>
+<script>
+/* The behaviour of the page (compiled by todmvs). It knows nothing of the radio: what it shows comes from the properties that the application sets
+ * (dmod.prop), what the user does goes to it as events (dmod.emit) - src/settings_model.c is on the other side; the names are the contract (docs/contract.md). */
+const ROWS = 5, CHOICE_ROWS = 5;
+const pages = [document.getElementById('main'), document.getElementById('wifi'), document.getElementById('password'), document.getElementById('network'),
+               document.getElementById('mesh'), document.getElementById('mesh-name-page'), document.getElementById('mesh-radio-page'), document.getElementById('choice')];
+function shown(el, on) { if (on) el.classList.remove('hidden'); else el.classList.add('hidden'); }
+function text(id, prop) { const el = document.getElementById(id); dmod.onchange(prop, () => el.innerText = dmod.get(prop)); }
+function tap(id, name) { document.getElementById(id).addEventListener('click', () => dmod.emit(name)); }
+
+/* Every character the application may send - a name of a network, a password: the font of the view has only the characters of the page and of its scripts */
+const CHARS = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]_abcdefghijklmnopqrstuvwxyz{|}~·…ĄĆĘŁŃÓŚŹŻąćęłńóśźż';
+
+dmod.prop('page', 0);
+dmod.onchange('page', () => {
+    const k = dmod.get('page');
+    for (let i = 0; i < pages.length; i++) {
+        if (i === k) pages[i].classList.add('active'); else pages[i].classList.remove('active');
+    }
+});
+
+/* the list of settings (LoRa says `No radio` when the system has none) */
+dmod.prop('wifi.state', 'Not connected'); text('main-wifi', 'wifi.state');
+dmod.prop('mesh.state', 'Off'); text('main-mesh', 'mesh.state');
+tap('open-wifi', 'open.wifi'); tap('open-mesh', 'open.mesh');
+
+/* Wi-Fi */
+dmod.prop('wifi.on', 1); dmod.prop('wifi.status', 'Not connected'); dmod.prop('wifi.busy', 0);
+const swOn = document.getElementById('sw-on'), swKnobOn = document.getElementById('sw-knob-on'), swKnobOff = document.getElementById('sw-knob-off');
+dmod.onchange('wifi.on', () => { const on = dmod.get('wifi.on'); shown(swOn, on); shown(swKnobOn, on); shown(swKnobOff, !on); });
+text('wifi-status', 'wifi.status');
+const scanBusy = document.getElementById('scan-busy');
+dmod.onchange('wifi.busy', () => shown(scanBusy, dmod.get('wifi.busy')));
+tap('sw-box', 'wifi.toggle'); tap('scan', 'scan'); tap('wifi-back', 'back');
+
+for (let i = 0; i < ROWS; i++) {
+    dmod.prop('r' + i + '.on', 0); dmod.prop('r' + i + '.ssid', 'Home network'); dmod.prop('r' + i + '.sub', 'WPA2, saved'); dmod.prop('r' + i + '.bars', 0);
+    dmod.prop('r' + i + '.lock', 0); dmod.prop('r' + i + '.cur', 0);
+    const row = document.getElementById('r' + i), cur = document.getElementById('r' + i + '-cur'), lock = document.getElementById('r' + i + '-lock'), tick = document.getElementById('r' + i + '-tick');
+    const b1 = document.getElementById('r' + i + '-b1'), b2 = document.getElementById('r' + i + '-b2'), b3 = document.getElementById('r' + i + '-b3'), b4 = document.getElementById('r' + i + '-b4');
+    text('r' + i + '-ssid', 'r' + i + '.ssid'); text('r' + i + '-sub', 'r' + i + '.sub');
+    dmod.onchange('r' + i + '.bars', () => { const n = dmod.get('r' + i + '.bars'); shown(b1, n >= 1); shown(b2, n >= 2); shown(b3, n >= 3); shown(b4, n >= 4); });
+    const mark = () => { const c = dmod.get('r' + i + '.cur'); shown(cur, c); shown(tick, c); shown(lock, dmod.get('r' + i + '.lock') && !c); };
+    dmod.onchange('r' + i + '.lock', mark); dmod.onchange('r' + i + '.cur', mark);
+    dmod.onchange('r' + i + '.on', () => shown(row, dmod.get('r' + i + '.on')));
+    row.addEventListener('click', () => dmod.emit('row', i));
+}
+
+/* the password */
+dmod.prop('pw.ssid', 'Home network'); text('pw-ssid', 'pw.ssid');
+dmod.prop('pw.text', '|'); text('pw-text', 'pw.text');
+dmod.prop('pw.hint', 'Type the password, Enter connects'); text('pw-hint', 'pw.hint');
+dmod.prop('pw.status', ''); text('pw-status', 'pw.status');
+dmod.prop('pw.show', 0); dmod.prop('pw.busy', 0);
+const pwShowT = document.getElementById('pw-show-t');
+/* (the label is one text that changes: two texts, one of them hidden, are drawn both) */
+dmod.onchange('pw.show', () => pwShowT.innerText = dmod.get('pw.show') ? 'Hide' : 'Show');
+tap('pw-show', 'pw.show'); tap('pw-connect', 'pw.connect'); tap('pw-back', 'back');
+
+/* a network that is connected or kept */
+dmod.prop('nt.ssid', 'Home network'); text('nt-ssid', 'nt.ssid');
+dmod.prop('nt.state', 'Connected'); text('nt-state', 'nt.state');
+dmod.prop('nt.saved', 0); dmod.prop('nt.connected', 0);
+const ntForget = document.getElementById('nt-forget');
+dmod.onchange('nt.saved', () => shown(ntForget, dmod.get('nt.saved')));
+tap('nt-disconnect', 'nt.disconnect'); tap('nt-forget', 'nt.forget'); tap('nt-back', 'back');
+
+/* LoRa (the mesh): the switch, the state, the region, the numbers, the name, the power */
+dmod.prop('mesh.on', 0); dmod.prop('mesh.status', 'Listening'); dmod.prop('mesh.preset', 'EU/UK narrow'); dmod.prop('mesh.numbers', '');
+dmod.prop('mesh.power', '14 dBm'); dmod.prop('mesh.name', 'DMOD node');
+const mswOn = document.getElementById('msw-on'), mswKnobOn = document.getElementById('msw-knob-on'), mswKnobOff = document.getElementById('msw-knob-off');
+dmod.onchange('mesh.on', () => { const on = dmod.get('mesh.on'); shown(mswOn, on); shown(mswKnobOn, on); shown(mswKnobOff, !on); });
+text('mesh-status', 'mesh.status'); text('mesh-preset-v', 'mesh.preset'); text('mesh-numbers', 'mesh.numbers'); text('mesh-power-v', 'mesh.power'); text('mesh-name-v', 'mesh.name');
+tap('msw-box', 'mesh.toggle'); tap('mesh-preset', 'mesh.preset'); tap('mesh-radio', 'mesh.radio'); tap('mesh-name', 'mesh.name');
+tap('mesh-up', 'mesh.power.up'); tap('mesh-down', 'mesh.power.down'); tap('mesh-back', 'back');
+
+/* the name of this node */
+dmod.prop('mn.text', '|'); text('mn-text', 'mn.text'); dmod.prop('mn.status', ''); text('mn-status', 'mn.status');
+tap('mn-save', 'mn.save'); tap('mn-back', 'back');
+
+/* the numbers of the radio: each opens a list to choose from (nothing changes until an entry of the list is touched) */
+dmod.prop('rd.freq', ''); dmod.prop('rd.bw', ''); dmod.prop('rd.sf', ''); dmod.prop('rd.cr', ''); dmod.prop('rd.ph', '');
+text('rd-freq-v', 'rd.freq'); text('rd-bw-v', 'rd.bw'); text('rd-sf-v', 'rd.sf'); text('rd-cr-v', 'rd.cr'); text('rd-ph-v', 'rd.ph');
+tap('rd-freq', 'mesh.rd.freq'); tap('rd-bw', 'mesh.rd.bw'); tap('rd-sf', 'mesh.rd.sf'); tap('rd-cr', 'mesh.rd.cr'); tap('rd-ph', 'mesh.rd.ph'); tap('rd-back', 'back');
+
+/* a list to choose from */
+dmod.prop('ch.title', 'Region'); text('ch-title', 'ch.title'); dmod.prop('ch.info', ''); text('ch-info', 'ch.info');
+tap('ch-prev', 'ch.prev'); tap('ch-next', 'ch.next'); tap('ch-back', 'back');
+for (let i = 0; i < CHOICE_ROWS; i++) {
+    dmod.prop('ch' + i + '.on', 0); dmod.prop('ch' + i + '.text', '');
+    const row = document.getElementById('ch' + i);
+    text('ch' + i + '-t', 'ch' + i + '.text');
+    dmod.onchange('ch' + i + '.on', () => shown(row, dmod.get('ch' + i + '.on')));
+    row.addEventListener('click', () => dmod.emit('ch.row', i));
+}
+</script>
+</body></html>

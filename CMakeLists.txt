@@ -69,10 +69,12 @@ set(DMOD_DMR_PATH           ${CMAKE_CURRENT_SOURCE_DIR}/settings.dmr)
 # List of MAL interfaces implemented by this module (leave empty if none)
 set(DMOD_MAL_IMPLS          )
 
-# The page (views/settings.html, with views/settings.html.ini for the options of its conversion) becomes a view with the fonts and
-# images it draws: dmod converts it at build time (see "Pages" in dmod's scripts/CMakeLists.txt). The page of a kind of screen is in a
-# directory named after the screen and ending in its size, e.g. views/epaper-240x320/, with set(DMOD_ASSETS_SCREENS epaper-240x320).
-set(DMOD_ASSETS_PATHS       ${CMAKE_CURRENT_SOURCE_DIR}/views)
+# The pages (views/<screen>/settings.html, screens/<screen>/index.html, each with its .ini for the options of the conversion) become views
+# with the fonts and images they draw: dmod converts them at build time (see "Pages" in dmod's scripts/CMakeLists.txt). The page of a kind of
+# screen is in a directory named after the screen and ending in its size: the e-paper's is views/epaper-240x320/, the colour one (the rent of
+# phoneui, 480 x 700 of the 480x800 screen) screens/480x800/ - its fonts and script are in assets/.
+set(DMOD_ASSETS_PATHS       ${CMAKE_CURRENT_SOURCE_DIR}/views ${CMAKE_CURRENT_SOURCE_DIR}/screens)
+set(DMOD_ASSETS_SCREENS     epaper-240x320 480x800)
 
 # The icon of the application in the launcher: icons/icon.svg (the default one), icons/<screen>/icon.svg for a kind of screen
 set(DMOD_ICON_PATH          ${CMAKE_CURRENT_SOURCE_DIR}/icons)
@@ -92,13 +94,13 @@ dmod_add_executable(${DMOD_MODULE_NAME} ${DMOD_MODULE_VERSION}
 )
 
 
-# libdmview: the display (or the rent of it) claimed, the channel of the claim. dmdrvi: its types and the Wi-Fi of the driver's contract
+# libdmview (0.23.3: the keyboard of a screen without keys is asked for with libdmview_rent_request_text()): the display (or the rent of it) claimed, the channel of the claim. dmdrvi: its types and the Wi-Fi of the driver's contract
 # (0x700 range, dmdrvi 2.9; switching the radio off and on: 2.15). dmsecrets: the saved networks. dmosi: the waits.
 dmod_link_modules(${DMOD_MODULE_NAME}
     dmdrvi@>=2.15
     dmsecrets
     dmosi
-    libdmview@>=0.20
+    libdmview@>=0.23.3
     libmeshcore@>=0.1
 )
 

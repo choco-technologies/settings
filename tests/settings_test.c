@@ -516,6 +516,25 @@ DMOD_TEST_STEP(a_network_that_could_not_be_kept_is_reported)
     DMOD_TEST_EXPECT_TRUE(number_is("page", SETTINGS_PAGE_WIFI));       /* (it is connected all the same) */
 }
 
+DMOD_TEST_STEP(only_the_pages_with_a_text_field_want_the_keyboard)
+{
+    start();
+    DMOD_TEST_EXPECT_TRUE(!settings_wants_text(&g_s));
+    settings_event(&g_s, "open.wifi", 0, 0);
+    DMOD_TEST_EXPECT_TRUE(!settings_wants_text(&g_s));
+    settings_event(&g_s, "row", 0, 0);                              /* a secured network: its password */
+    DMOD_TEST_EXPECT_TRUE(number_is("page", SETTINGS_PAGE_PASSWORD));
+    DMOD_TEST_EXPECT_TRUE(settings_wants_text(&g_s));
+    settings_event(&g_s, "back", 0, 0);
+    DMOD_TEST_EXPECT_TRUE(!settings_wants_text(&g_s));
+    settings_event(&g_s, "back", 0, 0);
+    settings_event(&g_s, "open.mesh", 0, 0);
+    settings_event(&g_s, "mesh.name", 0, 0);
+    DMOD_TEST_EXPECT_TRUE(settings_wants_text(&g_s));               /* the name of the node */
+    settings_event(&g_s, "back", 0, 0);
+    DMOD_TEST_EXPECT_TRUE(!settings_wants_text(&g_s));
+}
+
 DMOD_TEST_STEP(only_what_changed_is_published)
 {
     start();
