@@ -885,3 +885,8 @@ void settings_init(settings_t* s, const settings_wifi_ops_t* wifi, const setting
     mesh_refresh(s);
     settings_publish(s);
 }
+
+bool settings_wants_text(const settings_t* s)
+{
+    return s->view.page == (int)SETTINGS_PAGE_PASSWORD || s->view.page == (int)SETTINGS_PAGE_MESH_NAME;
+}

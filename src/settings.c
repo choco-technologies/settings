@@ -101,11 +101,17 @@ int main(int argc, char* argv[])
     settings_init(settings, &ops, &mesh_ops, &sink);
 
     libdmview_event_t ev;
+    bool keyboard = false;      /* what the owner of the rent was last told (the on-screen keyboard of a screen without keys) */
     while ((ret = libdmview_wait_event(claim, &ev, (int32_t)EVENT_WAIT_MS)) != -ENOENT)
     {
         if (ret == 0)
             handle(settings, &ev);
         settings_tick(settings, dmosi_get_tick_count());
+        if (settings_wants_text(settings) != keyboard)
+        {
+            keyboard = !keyboard;
+            (void)libdmview_rent_request_text(claim, keyboard);     /* (-ENOENT: not in a rent - the keys are the device's own) */
+        }
     }
     DMOD_LOG_INFO("settings: its claim is gone - ends\n");
     wifi_node_close();
