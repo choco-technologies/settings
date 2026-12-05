@@ -497,21 +497,25 @@ static void open_password(settings_t* s, const settings_row_t* row)
 
 static void start_connect(settings_t* s, const char* ssid, const char* password, bool save, uint32_t now_ms)
 {
-    int ret = s->wifi.connect(s->wifi.context, ssid, password);
-    if (ret != 0)
-    {
-        copy(s->view.pw_status, sizeof(s->view.pw_status), ret == -EINVAL ? "The network or password is not accepted" : "Could not start");
-        set_note(s, s->view.pw_status);
-        return;
-    }
-    copy(s->ssid, sizeof(s->ssid), ssid);
     s->connecting = true;
-    s->save_after = save;
-    s->connect_since = now_ms;
     s->view.pw_busy = 1;
     copy(s->view.pw_status, sizeof(s->view.pw_status), "Connecting...");
     format(s->view.wifi_status, sizeof(s->view.wifi_status), "Connecting to %s...", ssid, 0);
     show_password(s);
+    settings_publish(s);
+
+    int ret = s->wifi.connect(s->wifi.context, ssid, password);
+    if (ret != 0)
+    {
+        s->connecting = false;
+        s->view.pw_busy = 0;
+        copy(s->view.pw_status, sizeof(s->view.pw_status), ret == -EINVAL ? "The network or password is not accepted" : "Could not start");
+        set_note(s, s->view.pw_status);
+        show_password(s);
+        return;
+    }
+    s->save_after = save;
+    s->connect_since = now_ms;
 }
 
 static void connect_done(settings_t* s, bool ok)
@@ -582,6 +586,8 @@ static void back(settings_t* s)
             {
                 (void)s->wifi.disconnect(s->wifi.context);
                 s->connecting = false;
+                s->view.pw_busy = 0;
+                s->view.pw_status[0] = '\0';
             }
             memset(s->password, 0, sizeof(s->password));
             refresh(s);
