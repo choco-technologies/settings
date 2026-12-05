@@ -10,6 +10,7 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 .nowrap{white-space:nowrap;overflow:hidden}
 .glass{position:absolute;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c}
 .press:active{background:#e8efff3c}
+.wifi-row:active,.wifi-row.selected{background:#626cce}
 .circle{position:absolute;width:48px;height:48px;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c;color:#fff}
 .circle:active{background:#e8efff3c}
 .circle svg{position:absolute;left:11px;top:11px}
@@ -28,6 +29,9 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 .btn{position:absolute;height:56px;border-radius:22px;background:#e8efff1c;border:1px solid #ffffff2c;font-size:18px;font-weight:600;line-height:54px;text-align:center}
 .btn:active{background:#e8efff3c}
 .btn.go2{background:linear-gradient(135deg,#7b8cff,#a479c4);border:0;line-height:56px}
+#pw-connect:active{background:#626cce}
+#pw-connect.connecting{background:#454e93;pointer-events:none}
+#pw-status.connecting{color:#dbe5ff}
 .btn.danger{color:#ff9d94;background:#ff5a4a1c;border:1px solid #ff9d9455}
 .bar{position:absolute;width:6px;border-radius:3px;background:#ffffff40}
 .lit{background:#fff}
@@ -47,11 +51,11 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 <div class="circle " id="wifi-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Wi-Fi</div><div class="circle " id="scan" style="left:412px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></div><div class="circle hidden" id="scan-busy" style="left:412px;top:20px;background:#43cea244;border:1px solid #43cea2aa"></div>
 <div class="glass" style="left:20px;top:84px;width:440px;height:84px"><div class="lbl" style="left:24px;top:14px;width:300px">Wi-Fi</div><div class="sub nowrap" id="wifi-status" style="left:24px;top:46px;width:340px">Not connected</div><div class="sw" id="sw-box"><div class="swon" id="sw-on"></div><div class="knob hidden" id="sw-knob-off" style="left:3px"></div><div class="knob" id="sw-knob-on" style="left:31px"></div></div></div>
 <div class="eyebrow" style="left:28px;top:182px">NETWORKS</div>
-<div class="glass press" id="r0" style="left:20px;top:206px;width:440px;height:70px"><div class="curbg hidden" id="r0-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r0-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r0-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r0-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r0-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r0-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r0-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r0-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r0-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-<div class="glass press" id="r1" style="left:20px;top:288px;width:440px;height:70px"><div class="curbg hidden" id="r1-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r1-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r1-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r1-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r1-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r1-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r1-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r1-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r1-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-<div class="glass press" id="r2" style="left:20px;top:370px;width:440px;height:70px"><div class="curbg hidden" id="r2-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r2-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r2-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r2-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r2-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r2-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r2-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r2-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r2-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-<div class="glass press" id="r3" style="left:20px;top:452px;width:440px;height:70px"><div class="curbg hidden" id="r3-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r3-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r3-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r3-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r3-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r3-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r3-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r3-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r3-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
-<div class="glass press" id="r4" style="left:20px;top:534px;width:440px;height:70px"><div class="curbg hidden" id="r4-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r4-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r4-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r4-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r4-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r4-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r4-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r4-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r4-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass wifi-row" id="r0" style="left:20px;top:206px;width:440px;height:70px"><div class="curbg hidden" id="r0-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r0-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r0-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r0-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r0-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r0-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r0-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r0-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r0-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass wifi-row" id="r1" style="left:20px;top:288px;width:440px;height:70px"><div class="curbg hidden" id="r1-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r1-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r1-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r1-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r1-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r1-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r1-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r1-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r1-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass wifi-row" id="r2" style="left:20px;top:370px;width:440px;height:70px"><div class="curbg hidden" id="r2-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r2-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r2-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r2-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r2-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r2-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r2-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r2-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r2-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass wifi-row" id="r3" style="left:20px;top:452px;width:440px;height:70px"><div class="curbg hidden" id="r3-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r3-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r3-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r3-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r3-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r3-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r3-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r3-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r3-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+<div class="glass wifi-row" id="r4" style="left:20px;top:534px;width:440px;height:70px"><div class="curbg hidden" id="r4-cur"></div><div class="bar" style="left:22px;top:39px;height:10px"></div><div class="bar" style="left:31px;top:33px;height:16px"></div><div class="bar" style="left:40px;top:27px;height:22px"></div><div class="bar" style="left:49px;top:21px;height:28px"></div><div class="bar lit hidden" id="r4-b1" style="left:22px;top:39px;height:10px"></div><div class="bar lit hidden" id="r4-b2" style="left:31px;top:33px;height:16px"></div><div class="bar lit hidden" id="r4-b3" style="left:40px;top:27px;height:22px"></div><div class="bar lit hidden" id="r4-b4" style="left:49px;top:21px;height:28px"></div><div class="lbl nowrap" id="r4-ssid" style="left:74px;top:12px;width:300px">Home network</div><div class="sub nowrap" id="r4-sub" style="left:74px;top:40px;width:300px">WPA2, saved</div><div class="go" id="r4-lock" style="left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div class="acc" id="r4-tick" style="position:absolute;left:400px;top:23px"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
 </div>
 <div class="page" id="password">
 <div class="circle " id="pw-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Password</div>
@@ -60,7 +64,7 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 <div class="btn" id="pw-show" style="left:20px;top:258px;width:150px"><span id="pw-show-t">Show</span></div>
 <div class="btn go2" id="pw-connect" style="left:182px;top:258px;width:278px">Connect</div>
 <div class="sub nowrap" id="pw-hint" style="left:28px;top:330px;width:424px">Type the password, Enter connects</div>
-<div class="lbl nowrap warn" id="pw-status" style="left:28px;top:356px;width:424px;font-size:18px;line-height:24px"></div>
+<div class="lbl nowrap warn" id="pw-status" style="left:28px;top:356px;width:424px;font-size:18px;line-height:24px">Connecting...</div>
 </div>
 <div class="page" id="network">
 <div class="circle " id="nt-back" style="left:20px;top:20px"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 5l-7 7 7 7"/></svg></div><div class="ptitle nowrap">Network</div>
@@ -142,6 +146,8 @@ const scanBusy = document.getElementById('scan-busy');
 dmod.onchange('wifi.busy', () => shown(scanBusy, dmod.get('wifi.busy')));
 tap('sw-box', 'wifi.toggle'); tap('scan', 'scan'); tap('wifi-back', 'back');
 
+/* Hold the highlight through a quick tap so it is visible before the page changes. */
+let wifiRowPending = 0;
 dmod.prop('r0.on', 0); dmod.prop('r0.ssid', 'Home network'); dmod.prop('r0.sub', 'WPA2, saved'); dmod.prop('r0.bars', 0);
 dmod.prop('r0.lock', 0); dmod.prop('r0.cur', 0);
 const row0 = document.getElementById('r0'), cur0 = document.getElementById('r0-cur'), lock0 = document.getElementById('r0-lock'), tick0 = document.getElementById('r0-tick');
@@ -151,7 +157,16 @@ dmod.onchange('r0.bars', () => { const n = dmod.get('r0.bars'); shown(b1_0, n >=
 const mark0 = () => { const c = dmod.get('r0.cur'); shown(cur0, c); shown(tick0, c); shown(lock0, dmod.get('r0.lock') && !c); };
 dmod.onchange('r0.lock', mark0); dmod.onchange('r0.cur', mark0);
 dmod.onchange('r0.on', () => shown(row0, dmod.get('r0.on')));
-row0.addEventListener('click', () => dmod.emit('row', 0));
+row0.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r0.on')) return;
+    wifiRowPending = 1;
+    row0.classList.add('selected');
+    setTimeout(() => {
+        row0.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r0.on')) dmod.emit('row', 0);
+    }, 120);
+});
 dmod.prop('r1.on', 0); dmod.prop('r1.ssid', 'Home network'); dmod.prop('r1.sub', 'WPA2, saved'); dmod.prop('r1.bars', 0);
 dmod.prop('r1.lock', 0); dmod.prop('r1.cur', 0);
 const row1 = document.getElementById('r1'), cur1 = document.getElementById('r1-cur'), lock1 = document.getElementById('r1-lock'), tick1 = document.getElementById('r1-tick');
@@ -161,7 +176,16 @@ dmod.onchange('r1.bars', () => { const n = dmod.get('r1.bars'); shown(b1_1, n >=
 const mark1 = () => { const c = dmod.get('r1.cur'); shown(cur1, c); shown(tick1, c); shown(lock1, dmod.get('r1.lock') && !c); };
 dmod.onchange('r1.lock', mark1); dmod.onchange('r1.cur', mark1);
 dmod.onchange('r1.on', () => shown(row1, dmod.get('r1.on')));
-row1.addEventListener('click', () => dmod.emit('row', 1));
+row1.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r1.on')) return;
+    wifiRowPending = 1;
+    row1.classList.add('selected');
+    setTimeout(() => {
+        row1.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r1.on')) dmod.emit('row', 1);
+    }, 120);
+});
 dmod.prop('r2.on', 0); dmod.prop('r2.ssid', 'Home network'); dmod.prop('r2.sub', 'WPA2, saved'); dmod.prop('r2.bars', 0);
 dmod.prop('r2.lock', 0); dmod.prop('r2.cur', 0);
 const row2 = document.getElementById('r2'), cur2 = document.getElementById('r2-cur'), lock2 = document.getElementById('r2-lock'), tick2 = document.getElementById('r2-tick');
@@ -171,7 +195,16 @@ dmod.onchange('r2.bars', () => { const n = dmod.get('r2.bars'); shown(b1_2, n >=
 const mark2 = () => { const c = dmod.get('r2.cur'); shown(cur2, c); shown(tick2, c); shown(lock2, dmod.get('r2.lock') && !c); };
 dmod.onchange('r2.lock', mark2); dmod.onchange('r2.cur', mark2);
 dmod.onchange('r2.on', () => shown(row2, dmod.get('r2.on')));
-row2.addEventListener('click', () => dmod.emit('row', 2));
+row2.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r2.on')) return;
+    wifiRowPending = 1;
+    row2.classList.add('selected');
+    setTimeout(() => {
+        row2.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r2.on')) dmod.emit('row', 2);
+    }, 120);
+});
 dmod.prop('r3.on', 0); dmod.prop('r3.ssid', 'Home network'); dmod.prop('r3.sub', 'WPA2, saved'); dmod.prop('r3.bars', 0);
 dmod.prop('r3.lock', 0); dmod.prop('r3.cur', 0);
 const row3 = document.getElementById('r3'), cur3 = document.getElementById('r3-cur'), lock3 = document.getElementById('r3-lock'), tick3 = document.getElementById('r3-tick');
@@ -181,7 +214,16 @@ dmod.onchange('r3.bars', () => { const n = dmod.get('r3.bars'); shown(b1_3, n >=
 const mark3 = () => { const c = dmod.get('r3.cur'); shown(cur3, c); shown(tick3, c); shown(lock3, dmod.get('r3.lock') && !c); };
 dmod.onchange('r3.lock', mark3); dmod.onchange('r3.cur', mark3);
 dmod.onchange('r3.on', () => shown(row3, dmod.get('r3.on')));
-row3.addEventListener('click', () => dmod.emit('row', 3));
+row3.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r3.on')) return;
+    wifiRowPending = 1;
+    row3.classList.add('selected');
+    setTimeout(() => {
+        row3.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r3.on')) dmod.emit('row', 3);
+    }, 120);
+});
 dmod.prop('r4.on', 0); dmod.prop('r4.ssid', 'Home network'); dmod.prop('r4.sub', 'WPA2, saved'); dmod.prop('r4.bars', 0);
 dmod.prop('r4.lock', 0); dmod.prop('r4.cur', 0);
 const row4 = document.getElementById('r4'), cur4 = document.getElementById('r4-cur'), lock4 = document.getElementById('r4-lock'), tick4 = document.getElementById('r4-tick');
@@ -191,18 +233,39 @@ dmod.onchange('r4.bars', () => { const n = dmod.get('r4.bars'); shown(b1_4, n >=
 const mark4 = () => { const c = dmod.get('r4.cur'); shown(cur4, c); shown(tick4, c); shown(lock4, dmod.get('r4.lock') && !c); };
 dmod.onchange('r4.lock', mark4); dmod.onchange('r4.cur', mark4);
 dmod.onchange('r4.on', () => shown(row4, dmod.get('r4.on')));
-row4.addEventListener('click', () => dmod.emit('row', 4));
+row4.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r4.on')) return;
+    wifiRowPending = 1;
+    row4.classList.add('selected');
+    setTimeout(() => {
+        row4.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r4.on')) dmod.emit('row', 4);
+    }, 120);
+});
 
 
 /* the password */
 dmod.prop('pw.ssid', 'Home network'); text('pw-ssid', 'pw.ssid');
 dmod.prop('pw.text', '|'); text('pw-text', 'pw.text');
 dmod.prop('pw.hint', 'Type the password, Enter connects'); text('pw-hint', 'pw.hint');
-dmod.prop('pw.status', ''); text('pw-status', 'pw.status');
+/* The initial text reserves a label in the compiled view. The model clears it on startup. */
+dmod.prop('pw.status', 'Connecting...'); text('pw-status', 'pw.status');
+const pwStatus = document.getElementById('pw-status');
 dmod.prop('pw.show', 0); dmod.prop('pw.busy', 0);
 const pwShowT = document.getElementById('pw-show-t');
 /* (the label is one text that changes: two texts, one of them hidden, are drawn both) */
 dmod.onchange('pw.show', () => pwShowT.innerText = dmod.get('pw.show') ? 'Hide' : 'Show');
+const pwConnect = document.getElementById('pw-connect');
+dmod.onchange('pw.busy', () => {
+    if (dmod.get('pw.busy')) {
+        pwConnect.classList.add('connecting');
+        pwStatus.classList.add('connecting');
+    } else {
+        pwConnect.classList.remove('connecting');
+        pwStatus.classList.remove('connecting');
+    }
+});
 tap('pw-show', 'pw.show'); tap('pw-connect', 'pw.connect'); tap('pw-back', 'back');
 
 /* a network that is connected or kept */

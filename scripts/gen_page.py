@@ -43,6 +43,7 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 .nowrap{white-space:nowrap;overflow:hidden}
 .glass{position:absolute;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c}
 .press:active{background:#e8efff3c}
+.wifi-row:active,.wifi-row.selected{background:#626cce}
 .circle{position:absolute;width:48px;height:48px;border-radius:24px;background:#e8efff1c;border:1px solid #ffffff2c;color:#fff}
 .circle:active{background:#e8efff3c}
 .circle svg{position:absolute;left:11px;top:11px}
@@ -61,6 +62,9 @@ body{background:#10131d;color:#fff;font:15px Inter,sans-serif;display:grid;place
 .btn{position:absolute;height:56px;border-radius:22px;background:#e8efff1c;border:1px solid #ffffff2c;font-size:18px;font-weight:600;line-height:54px;text-align:center}
 .btn:active{background:#e8efff3c}
 .btn.go2{background:linear-gradient(135deg,#7b8cff,#a479c4);border:0;line-height:56px}
+#pw-connect:active{background:#626cce}
+#pw-connect.connecting{background:#454e93;pointer-events:none}
+#pw-status.connecting{color:#dbe5ff}
 .btn.danger{color:#ff9d94;background:#ff5a4a1c;border:1px solid #ff9d9455}
 .bar{position:absolute;width:6px;border-radius:3px;background:#ffffff40}
 .lit{background:#fff}
@@ -125,7 +129,7 @@ w('<div class="eyebrow" style="left:28px;top:182px">NETWORKS</div>')
 for i in range(ROWS):
     y = 206 + i * 82
     r = 'r%d' % i
-    s = '<div class="glass press" id="%s" style="left:20px;top:%dpx;width:440px;height:70px">' % (r, y)
+    s = '<div class="glass wifi-row" id="%s" style="left:20px;top:%dpx;width:440px;height:70px">' % (r, y)
     s += '<div class="curbg hidden" id="%s-cur"></div>' % r
     for j, bh in enumerate((10, 16, 22, 28)):
         s += '<div class="bar" style="left:%dpx;top:%dpx;height:%dpx"></div>' % (22 + j * 9, 21 + 28 - bh, bh)
@@ -149,7 +153,7 @@ w('<div class="field" style="left:20px;top:166px;width:440px;height:76px"><div c
 w('<div class="btn" id="pw-show" style="left:20px;top:258px;width:150px"><span id="pw-show-t">Show</span></div>')
 w('<div class="btn go2" id="pw-connect" style="left:182px;top:258px;width:278px">Connect</div>')
 w('<div class="sub nowrap" id="pw-hint" style="left:28px;top:330px;width:424px">Type the password, Enter connects</div>')
-w('<div class="lbl nowrap warn" id="pw-status" style="left:28px;top:356px;width:424px;font-size:18px;line-height:24px"></div>')
+w('<div class="lbl nowrap warn" id="pw-status" style="left:28px;top:356px;width:424px;font-size:18px;line-height:24px">Connecting...</div>')
 w('</div>')
 
 # 3 - a network that is connected or kept
@@ -241,17 +245,31 @@ const scanBusy = document.getElementById('scan-busy');
 dmod.onchange('wifi.busy', () => shown(scanBusy, dmod.get('wifi.busy')));
 tap('sw-box', 'wifi.toggle'); tap('scan', 'scan'); tap('wifi-back', 'back');
 
+/* Hold the highlight through a quick tap so it is visible before the page changes. */
+let wifiRowPending = 0;
 %(wifi_rows)s
 
 /* the password */
 dmod.prop('pw.ssid', 'Home network'); text('pw-ssid', 'pw.ssid');
 dmod.prop('pw.text', '|'); text('pw-text', 'pw.text');
 dmod.prop('pw.hint', 'Type the password, Enter connects'); text('pw-hint', 'pw.hint');
-dmod.prop('pw.status', ''); text('pw-status', 'pw.status');
+/* The initial text reserves a label in the compiled view. The model clears it on startup. */
+dmod.prop('pw.status', 'Connecting...'); text('pw-status', 'pw.status');
+const pwStatus = document.getElementById('pw-status');
 dmod.prop('pw.show', 0); dmod.prop('pw.busy', 0);
 const pwShowT = document.getElementById('pw-show-t');
 /* (the label is one text that changes: two texts, one of them hidden, are drawn both) */
 dmod.onchange('pw.show', () => pwShowT.innerText = dmod.get('pw.show') ? 'Hide' : 'Show');
+const pwConnect = document.getElementById('pw-connect');
+dmod.onchange('pw.busy', () => {
+    if (dmod.get('pw.busy')) {
+        pwConnect.classList.add('connecting');
+        pwStatus.classList.add('connecting');
+    } else {
+        pwConnect.classList.remove('connecting');
+        pwStatus.classList.remove('connecting');
+    }
+});
 tap('pw-show', 'pw.show'); tap('pw-connect', 'pw.connect'); tap('pw-back', 'back');
 
 /* a network that is connected or kept */
@@ -298,7 +316,16 @@ dmod.onchange('r@.bars', () => { const n = dmod.get('r@.bars'); shown(b1_@, n >=
 const mark@ = () => { const c = dmod.get('r@.cur'); shown(cur@, c); shown(tick@, c); shown(lock@, dmod.get('r@.lock') && !c); };
 dmod.onchange('r@.lock', mark@); dmod.onchange('r@.cur', mark@);
 dmod.onchange('r@.on', () => shown(row@, dmod.get('r@.on')));
-row@.addEventListener('click', () => dmod.emit('row', @));
+row@.addEventListener('click', () => {
+    if (wifiRowPending || !dmod.get('r@.on')) return;
+    wifiRowPending = 1;
+    row@.classList.add('selected');
+    setTimeout(() => {
+        row@.classList.remove('selected');
+        wifiRowPending = 0;
+        if (dmod.get('page') === 1 && dmod.get('r@.on')) dmod.emit('row', @);
+    }, 120);
+});
 '''
 CHOICE_ROW = '''dmod.prop('ch@.on', 0); dmod.prop('ch@.text', '');
 const chrow@ = document.getElementById('ch@');
