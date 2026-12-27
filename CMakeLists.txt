@@ -74,7 +74,7 @@ set(DMOD_MAL_IMPLS          )
 # screen is in a directory named after the screen and ending in its size: the e-paper's is views/epaper-240x320/, the colour one (the rent of
 # phoneui, 480 x 700 of the 480x800 screen) screens/480x800/ - its fonts and script are in assets/.
 set(DMOD_ASSETS_PATHS       ${CMAKE_CURRENT_SOURCE_DIR}/views ${CMAKE_CURRENT_SOURCE_DIR}/screens)
-set(DMOD_ASSETS_SCREENS     epaper-240x320 480x800)
+set(DMOD_ASSETS_SCREENS     epaper-240x320 480x800 800x1280)
 
 # The icon of the application in the launcher: icons/icon.svg (the default one), icons/<screen>/icon.svg for a kind of screen
 set(DMOD_ICON_PATH          ${CMAKE_CURRENT_SOURCE_DIR}/icons)
