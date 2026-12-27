@@ -17,12 +17,15 @@ version=./${module}_version.txt => ${destination}/${module}_version.txt [origin=
 # === The views (converted from views/ by dmod at build time) and the icon of the launcher ===
 views=./views/epaper-240x320 => ${views_dir} [screen=epaper-240x320] [default=true] [origin=${views_dir}/epaper-240x320]
 views=./views/480x800 => ${views_dir} [screen=480x800] [origin=${views_dir}/480x800]
+views=./views/800x1280 => ${views_dir} [screen=800x1280] [origin=${views_dir}/800x1280]
 icon=./icon.dmvi => ${icons_dir}/${module}.dmvi [origin=${icons_dir}/${module}.dmvi]
 icon=./icon-small.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [origin=${icons_dir}/${module}.dmvi]
 icon=./icon-epaper-240x320.dmvi => ${icons_dir}/${module}.dmvi [screen=epaper-240x320] [origin=${icons_dir}/epaper-240x320/${module}.dmvi]
 icon=./icon-small-epaper-240x320.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=epaper-240x320] [origin=${icons_dir}/epaper-240x320/${module}.dmvi]
 icon=./icon-480x800.dmvi => ${icons_dir}/${module}.dmvi [screen=480x800] [origin=${icons_dir}/480x800/${module}.dmvi]
+icon=./icon-800x1280.dmvi => ${icons_dir}/${module}.dmvi [screen=800x1280] [origin=${icons_dir}/800x1280/${module}.dmvi]
 icon=./icon-small-480x800.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=480x800] [origin=${icons_dir}/480x800/${module}.dmvi]
+icon=./icon-small-800x1280.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=800x1280] [origin=${icons_dir}/800x1280/${module}.dmvi]
 
 license=./LICENSE-Inter.txt => ${destination}/${module}/LICENSE-Inter.txt [origin=${repo_dir}/assets/fonts/LICENSE-Inter.txt]
 
